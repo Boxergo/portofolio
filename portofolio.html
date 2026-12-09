@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Technical Support Engineer | Wings Group Indonesia — Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono untuk aksen System Operations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#07090E',
+                            900: '#0D1117',
+                            800: '#161B24',
+                            700: '#212836',
+                        },
+                        wings: {
+                            red: '#E11D48',
+                            darkred: '#BE123C',
+                            glow: 'rgba(225, 29, 72, 0.35)',
+                        },
+                        ops: {
+                            cyan: '#06B6D4',
+                            emerald: '#10B981',
+                            amber: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #05080B;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        /* Background Grid Ala Data Center / NOC */
+        .bg-ops-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Cards - Semi-transparent so falling Matrix rain shines through */
+        .glass-panel {
+            background: rgba(10, 14, 20, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        /* Enterprise Precision Header & Footer Glass */
+        .header-enterprise-glass {
+            background: rgba(8, 12, 18, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .footer-enterprise-glass {
+            background: rgba(6, 10, 15, 0.90);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        /* Navigation Pill Active State (ScrollSpy) */
+        .nav-pill-link {
+            position: relative;
+            color: #94A3B8;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-pill-link:hover {
+            color: #F8FAFC;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .nav-pill-link.active {
+            color: #FFFFFF;
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(225, 29, 72, 0.08));
+            border: 1px solid rgba(225, 29, 72, 0.42);
+            box-shadow: 0 2px 12px -2px rgba(225, 29, 72, 0.28);
+        }
+
+        .glass-card {
+            background: rgba(10, 14, 20, 0.78);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(13, 18, 26, 0.86);
+            border-color: rgba(225, 29, 72, 0.48);
+            box-shadow: 0 16px 40px -15px rgba(225, 29, 72, 0.22), 0 0 22px -6px rgba(0, 255, 65, 0.16);
+            transform: translateY(-4px);
+        }
+
+        /* Section Semi-Transparent Backdrop */
+        .section-matrix-veil {
+            background: rgba(7, 10, 15, 0.58);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #212836;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E11D48;
+        }
+
+        /* Pulse Glow Indicator */
+        @keyframes radarPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .status-pulse {
+            animation: radarPulse 2s infinite;
+        }
+
+        /* Video Player Progress Scrubbing */
+        .video-progress-track:hover .video-progress-thumb {
+            transform: scale(1.25);
+        }
+    </style>
+</head>
+<body class="bg-ops-grid antialiased selection:bg-wings-red selection:text-white relative">
+
+    <!-- FULL-SCREEN GREEN MATRIX DIGITAL RAIN BACKGROUND CANVAS -->
+    <canvas id="matrix-rain-canvas" class="fixed top-0 left-0 w-screen h-screen pointer-events-none z-0 transition-opacity duration-500" style="opacity: 0.42;"></canvas>
+
+    <!-- Main Content Wrapper Above Matrix Canvas -->
+    <div class="relative z-10">
+
+    <!-- Ambient Glow Effects -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-wings-red/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-10 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+    <!-- Top Telemetry Bar (Clean & Slim Enterprise Strip) -->
+    <div class="bg-[#05080D]/90 backdrop-blur-md border-b border-white/[0.06] text-[11px] font-mono text-slate-400 py-1.5 px-4 sm:px-6 lg:px-8 hidden md:block">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4 lg:gap-6">
+                <span class="flex items-center gap-1.5 text-ops-emerald font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ops-emerald status-pulse"></span>
+                    SYS.STATUS: OPERATIONAL
+                </span>
+                <span class="text-white/15">|</span>
+                <span>MATRIX STREAM: <strong id="telemetry-matrix-state" class="text-[#00ff41]">ACTIVE</strong></span>
+                <span class="hidden xl:inline text-white/15">|</span>
+                <span class="hidden xl:inline">SLA COMPLIANCE: <strong class="text-white">99.84%</strong></span>
+                <span class="hidden lg:inline text-white/15">|</span>
+                <span class="hidden lg:inline">SECTOR: <strong class="text-slate-200">FMCG MANUFACTURING & LOGISTICS IT</strong></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="live-clock" class="text-ops-cyan font-medium">WIB --:--:--</span>
+                <span class="text-white/15">|</span>
+                <button onclick="downloadResumeSummary()" class="text-slate-300 hover:text-white flex items-center gap-1.5 transition">
+                    <i data-lucide="file-down" class="w-3.5 h-3.5 text-wings-red"></i>
+                    <span>Unduh Ringkasan CV</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ENTERPRISE 3-ZONE STICKY HEADER (NAVBAR)                  -->
+    <!-- ========================================================= -->
+    <header id="site-header" class="sticky top-0 z-40 header-enterprise-glass border-b border-white/[0.08] transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] grid grid-cols-2 lg:grid-cols-12 items-center gap-3">
+            
+            <!-- ZONA KIRI: Brand Identity (Monogram + Online Dot + Crisp No-Wrap Typography) -->
+            <div class="col-span-1 lg:col-span-3 xl:col-span-4 flex items-center min-w-0">
+                <a href="#beranda" class="inline-flex items-center gap-3 group min-w-0 max-w-full">
+                    <div class="relative shrink-0">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-wings-red via-rose-600 to-rose-900 flex items-center justify-center shadow-lg shadow-wings-red/25 border border-white/20 group-hover:scale-105 transition duration-200">
+                            <span id="nav-initials" class="font-mono font-bold text-white text-sm tracking-wider">AP</span>
+                        </div>
+                        <!-- Live Online Green Dot -->
+                        <span title="On-Duty & Ready" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-ops-emerald ring-2 ring-[#080C12] status-pulse"></span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span id="nav-name" class="font-bold text-white text-sm sm:text-[15px] tracking-tight whitespace-nowrap truncate group-hover:text-rose-200 transition">Aditya Pratama</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 font-mono whitespace-nowrap truncate">
+                            IT Technical Support <span class="text-wings-red font-bold">•</span> Wings Group
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ZONA TENGAH: Desktop Navigation Pill with Automatic ScrollSpy -->
+            <nav aria-label="Navigasi Utama" class="hidden lg:flex lg:col-span-6 xl:col-span-5 items-center justify-center">
+                <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.08] shadow-inner backdrop-blur-md">
+                    <a href="#beranda" data-nav-section="beranda" class="nav-pill-link active px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-transparent">
+                        Beranda
+                    </a>
+                    <a href="#keahlian" data-nav-section="keahlian" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-transparent">
+                        Keahlian
+                    </a>
+                    <a href="#proyek" data-nav-section="proyek" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-transparent flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-wings-red animate-pulse"></span>
+                        <span>Proyek Motion</span>
+                    </a>
+                    <a href="#pengalaman" data-nav-section="pengalaman" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-transparent">
+                        Pengalaman
+                    </a>
+                    <a href="#kontak" data-nav-section="kontak" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border border-transparent">
+                        Kontak
+                    </a>
+                </div>
+            </nav>
+
+            <!-- ZONA KANAN: Uniform Height (38px) Action Controls -->
+            <div class="col-span-1 lg:col-span-3 flex items-center justify-end gap-2">
+                <!-- Matrix FX Compact Pill Button -->
+                <button onclick="cycleMatrixMode()" id="matrix-fx-btn" title="Atur Intensitas / Pause Matrix Digital Rain"
+                        class="h-[38px] px-3 rounded-xl bg-carbon-900/90 hover:bg-carbon-800 text-[#00ff41] border border-[#00ff41]/30 transition inline-flex items-center gap-2 text-xs font-mono whitespace-nowrap shrink-0 shadow-sm shadow-[#00ff41]/10">
+                    <span id="matrix-fx-dot" class="w-2 h-2 rounded-full bg-[#00ff41] animate-pulse shrink-0"></span>
+                    <span id="matrix-fx-label" class="hidden sm:inline font-semibold">Matrix: ON</span>
+                    <span class="sm:hidden font-bold">MTX</span>
+                </button>
+
+                <!-- Edit Profil Clean Button -->
+                <button onclick="openEditProfileModal()" title="Kustomisasi Profil & Upload Video Proyek (.MP4)"
+                        class="h-[38px] px-3 sm:px-3.5 rounded-xl bg-white/[0.05] hover:bg-wings-red/20 text-slate-200 hover:text-white border border-white/10 hover:border-wings-red/40 transition inline-flex items-center gap-2 text-xs font-semibold whitespace-nowrap shrink-0">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-wings-red shrink-0"></i>
+                    <span class="hidden sm:inline">Edit Profil</span>
+                </button>
+
+                <!-- Mobile / Tablet Hamburger Trigger (< 1024px) -->
+                <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Buka Menu Navigasi"
+                        class="lg:hidden h-[38px] w-[38px] rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-slate-200 inline-flex items-center justify-center transition shrink-0">
+                    <i id="mobile-menu-icon" data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ultra-Slim Scroll Progress Bar at Bottom Edge of Header -->
+        <div class="w-full h-[2px] bg-white/[0.03] overflow-hidden">
+            <div id="header-scroll-progress" class="h-full w-0 bg-gradient-to-r from-wings-red via-rose-500 to-[#00ff41] transition-[width] duration-75"></div>
+        </div>
+
+        <!-- Mobile & Tablet Glassmorphism Navigation Drawer (< 1024px) -->
+        <div id="mobile-menu" class="hidden lg:hidden header-enterprise-glass border-t border-white/[0.08] shadow-2xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    <a href="#beranda" onclick="closeMobileMenu()" data-mobile-section="beranda" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white text-xs font-semibold border border-white/[0.06] transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="home" class="w-4 h-4 text-wings-red"></i> Beranda & Ringkasan</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </a>
+                    <a href="#tentang" onclick="closeMobileMenu()" data-mobile-section="tentang" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-medium border border-white/[0.05] transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="factory" class="w-4 h-4 text-ops-cyan"></i> Peran Operasional FMCG</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </a>
+                    <a href="#keahlian" onclick="closeMobileMenu()" data-mobile-section="keahlian" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-medium border border-white/[0.05] transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="cpu" class="w-4 h-4 text-ops-emerald"></i> Keahlian Teknis</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </a>
+                    <a href="#proyek" onclick="closeMobileMenu()" data-mobile-section="proyek" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-wings-red/10 hover:bg-wings-red/20 text-rose-200 text-xs font-semibold border border-wings-red/30 transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="clapperboard" class="w-4 h-4 text-wings-red"></i> Proyek Motion Video (60fps)</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-rose-400"></i>
+                    </a>
+                    <a href="#pengalaman" onclick="closeMobileMenu()" data-mobile-section="pengalaman" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-medium border border-white/[0.05] transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="briefcase" class="w-4 h-4 text-amber-400"></i> Pengalaman & Sertifikasi</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </a>
+                    <a href="#kontak" onclick="closeMobileMenu()" data-mobile-section="kontak" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-medium border border-white/[0.05] transition">
+                        <span class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-ops-cyan"></i> Kontak & Kolaborasi</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    </a>
+                </div>
+
+                <!-- Drawer Footer Actions -->
+                <div class="pt-2 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="openEditProfileModal(); closeMobileMenu();" class="flex-1 py-2.5 px-3 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-slate-200 text-xs font-semibold border border-white/10 flex items-center justify-center gap-2 transition">
+                        <i data-lucide="user-cog" class="w-3.5 h-3.5 text-wings-red"></i>
+                        <span>Edit Profil & Video</span>
+                    </button>
+                    <button onclick="downloadResumeSummary(); closeMobileMenu();" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-wings-red to-rose-700 text-white text-xs font-semibold shadow-lg shadow-wings-red/20 flex items-center justify-center gap-2 transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Unduh CV (.TXT)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Column: Identity & Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Live Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-carbon-800/90 border border-white/10 text-xs font-mono">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ops-emerald status-pulse"></span>
+                        <span class="text-slate-300">On-Duty at <strong class="text-white">Wings Group Indonesia</strong></span>
+                        <span class="text-white/20">•</span>
+                        <span class="text-ops-cyan">Open for Tech Collaboration</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-wings-red font-semibold">
+                            Enterprise Infrastructure & FMCG Plant Operations
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.15] tracking-tight">
+                            Halo, Saya <span id="hero-name" class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-rose-300">Aditya Pratama</span>.<br/>
+                            <span class="text-2xl sm:text-4xl lg:text-[40px] text-slate-300 font-bold">
+                                IT Technical Support Engineer
+                            </span>
+                        </h1>
+                        <div class="flex items-center gap-2.5 pt-1">
+                            <span class="px-3 py-1 rounded-lg bg-wings-red/15 border border-wings-red/40 text-rose-300 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
+                                <i data-lucide="factory" class="w-4 h-4 text-wings-red"></i>
+                                Wings Group Indonesia (FMCG & Manufacturing)
+                            </span>
+                        </div>
+                    </div>
+
+                    <p id="hero-bio" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Menjaga keandalan infrastruktur IT misi-kritis di ekosistem manufaktur dan rantai distribusi FMCG berskala nasional. Berfokus pada stabilitas jaringan pabrik & gudang (LAN/WAN/Wi-Fi Roaming), integrasi perangkat industri, manajemen ratusan endpoint Active Directory, dukungan klien ERP <strong class="text-white">SAP GUI</strong>, serta pencapaian <strong class="text-ops-emerald">SLA tinggi tanpa henti</strong>.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#proyek" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-wings-red to-rose-700 hover:from-rose-600 hover:to-rose-800 text-white font-semibold text-sm shadow-xl shadow-wings-red/25 flex items-center gap-2.5 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                            <span>Tonton Showcase Proyek (Motion Video)</span>
+                        </a>
+                        <a href="#kontak" class="px-6 py-3.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-white font-semibold text-sm border border-white/10 flex items-center gap-2 transition">
+                            <i data-lucide="terminal" class="w-4 h-4 text-ops-cyan"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Metrics Grid -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/10">
+                        <div class="p-3.5 rounded-xl glass-card">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white font-mono flex items-baseline gap-1">
+                                99.8<span class="text-ops-emerald text-base">%</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">SLA Ticket Resolution</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl glass-card">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white font-mono flex items-baseline gap-1">
+                                650<span class="text-wings-red text-base">+</span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Endpoints & RF Managed</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl glass-card">
+                            <div class="text-xl sm:text-2xl font-extrabold text-white font-mono flex items-baseline gap-1">
+                                24/7
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Plant & Warehouse Ready</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Live Infrastructure Operations Monitor -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl p-4 sm:p-5 border border-white/10 shadow-2xl relative overflow-hidden">
+                        <!-- Top Window Header -->
+                        <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-wings-red"></span>
+                                <span class="w-3 h-3 rounded-full bg-ops-amber"></span>
+                                <span class="w-3 h-3 rounded-full bg-ops-emerald"></span>
+                                <span class="ml-2 font-mono text-xs text-slate-300 font-semibold">WINGS-OPS-TOPOLOGY // LIVE</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-ops-emerald/15 text-ops-emerald font-mono text-[10px] border border-ops-emerald/30">60 FPS TELEMETRY</span>
+                        </div>
+
+                        <!-- Interactive Canvas Topology Preview -->
+                        <div class="relative rounded-xl overflow-hidden bg-carbon-950 border border-white/10 aspect-[16/10]">
+                            <canvas id="hero-ops-canvas" class="w-full h-full block"></canvas>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none bg-carbon-900/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-[11px] font-mono">
+                                <span class="text-slate-300">HO Core <span class="text-ops-cyan">⇄</span> Plant VLAN <span class="text-ops-emerald">⇄</span> WMS RF</span>
+                                <span id="hero-ping" class="text-ops-emerald">Latency: 2.4ms</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Node Status List -->
+                        <div class="mt-4 space-y-2.5 font-mono text-xs">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-carbon-900/90 border border-white/5">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="server" class="w-4 h-4 text-wings-red"></i>
+                                    <span class="text-slate-200">Active Directory & SAP GUI Gateway</span>
+                                </div>
+                                <span class="text-ops-emerald font-semibold">ONLINE</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-carbon-900/90 border border-white/5">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="wifi" class="w-4 h-4 text-ops-cyan"></i>
+                                    <span class="text-slate-200">Warehouse Access Points & Zebra RF</span>
+                                </div>
+                                <span class="text-ops-cyan font-semibold">99.9% SYNC</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-carbon-900/90 border border-white/5">
+                                <div class="flex items-center gap-2.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-ops-emerald"></i>
+                                    <span class="text-slate-200">Fortinet Firewall & Endpoint EDR</span>
+                                </div>
+                                <span class="text-ops-emerald font-semibold">PROTECTED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TENTANG & PERAN DI WINGS GROUP INDONESIA -->
+    <section id="tentang" class="py-20 border-t border-white/10 section-matrix-veil">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wings-red/10 border border-wings-red/30 text-wings-red font-mono text-xs mb-3">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                    <span>FMCG ENTERPRISE ENVIRONMENT</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Peran Strategis IT Support di Ekosistem <span class="text-wings-red">Wings Group Indonesia</span>
+                </h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    Dalam industri Fast-Moving Consumer Goods (FMCG) berkecepatan tinggi, downtime beberapa menit pada lini produksi atau gudang distribusi berdampak langsung pada rantai pasok. Saya menjembatani keandalan perangkat keras, jaringan, dan sistem ERP di tiga zona operasional utama:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Zone 1: Head Office & Corporate -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-wings-red/15 border border-wings-red/30 flex items-center justify-center text-wings-red mb-5">
+                        <i data-lucide="monitor-check" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-mono text-[11px] text-rose-400 uppercase tracking-wider">Zona 01 • Corporate & Office</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2.5">Head Office & Back-Office ERP</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Menangani provisioning workstation staf & manajemen, konfigurasi <strong class="text-slate-200">SAP GUI Client</strong>, sinkronisasi kebijakan Group Policy (GPO) Active Directory, lisensi Microsoft 365, serta keamanan endpoint dari ancaman siber.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-mono text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> Zero-Touch OS Deployment & Patching</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> VIP Executive & Conference AV Support</li>
+                    </ul>
+                </div>
+
+                <!-- Zone 2: Manufacturing Plant -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-ops-cyan/15 border border-ops-cyan/30 flex items-center justify-center text-ops-cyan mb-5">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-mono text-[11px] text-ops-cyan uppercase tracking-wider">Zona 02 • Manufacturing Plant</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2.5">Lini Produksi & Pabrik 24/7</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Memastikan konektivitas komputer HMI/shop-floor, segmentasi <strong class="text-slate-200">VLAN Industrial</strong>, pemeliharaan ruang server lokal (UPS, suhu rak, cabling), CCTV IP keamanan pabrik, serta mesin absensi biometrik ribuan karyawan shift.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-mono text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> Preventive Maintenance Server & Switch</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> Industrial Label & Batch Printer Support</li>
+                    </ul>
+                </div>
+
+                <!-- Zone 3: Distribution Warehouse -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="w-12 h-12 rounded-xl bg-ops-emerald/15 border border-ops-emerald/30 flex items-center justify-center text-ops-emerald mb-5">
+                        <i data-lucide="scan-barcode" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-mono text-[11px] text-ops-emerald uppercase tracking-wider">Zona 03 • Warehouse & Logistics</span>
+                    <h3 class="text-xl font-bold text-white mt-1 mb-2.5">Gudang Distribusi & WMS</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Optimasi sinyal Wi-Fi Roaming lorong rak tinggi (high-rack), troubleshooting <strong class="text-slate-200">Handheld RF Scanner (Zebra/Honeywell)</strong> dan Industrial Barcode Printer agar proses inbound, picking, dan loading armada distribusi berjalan tanpa jeda.
+                    </p>
+                    <ul class="space-y-1.5 text-xs font-mono text-slate-300 border-t border-white/10 pt-4">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> Seamless AP Roaming & Dead-Spot Fix</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-ops-emerald"></i> Zebra ZT-Series Thermal Calibration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEAHLIAN TEKNIS (TECHNICAL STACK & COMPETENCIES) -->
+    <section id="keahlian" class="py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ops-cyan/10 border border-ops-cyan/30 text-ops-cyan font-mono text-xs mb-3">
+                        <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                        <span>TECHNICAL COMPETENCIES</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Keahlian Teknis & Infrastruktur
+                    </h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    Kombinasi keahlian troubleshooting lapangan (L1/L2/L3 escalation), administrasi jaringan enterprise, dan kepatuhan standar ITSM.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Category 1 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-wings-red/15 text-wings-red border border-wings-red/30">
+                                <i data-lucide="hard-drive" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">01 / HW & INDUSTRIAL</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-2">Hardware & Industrial Peripherals</h3>
+                        <p class="text-xs text-slate-400 mb-4">Perangkat komputasi kantor hingga perangkat keras tahan banting di lantai pabrik & gudang.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Zebra Barcode Printer</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">RF Handheld Scanner</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">PC / Laptop Enterprise</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">IP CCTV & NVR</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Biometric Attendance</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">UPS & Rack Cabling</span>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-400">Readiness</span>
+                        <span class="text-ops-emerald font-semibold">Expert • 96%</span>
+                    </div>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-ops-cyan/15 text-ops-cyan border border-ops-cyan/30">
+                                <i data-lucide="network" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">02 / NET & SEC</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-2">Network & Endpoint Security</h3>
+                        <p class="text-xs text-slate-400 mb-4">Konektivitas LAN/WAN antar cabang, segmentasi trafik pabrik, dan proteksi jaringan.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Cisco Catalyst Switch</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">MikroTik Routing</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Fortinet VPN / Firewall</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">VLAN & Trunking</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Enterprise Wi-Fi Roaming</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Kaspersky / CrowdStrike EDR</span>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-400">Proficiency</span>
+                        <span class="text-ops-cyan font-semibold">Advanced • 92%</span>
+                    </div>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                <i data-lucide="AppWindow" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">03 / SYS & ERP</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-2">System, OS & ERP Client</h3>
+                        <p class="text-xs text-slate-400 mb-4">Manajemen terpusat akun pengguna, sistem operasi enterprise, dan aplikasi bisnis FMCG.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Windows Server & AD</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">SAP GUI Logon & Print</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Group Policy (GPO)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Microsoft 365 / Exchange</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">WSUS / OS Imaging</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">File Server & Backup</span>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-400">Proficiency</span>
+                        <span class="text-amber-400 font-semibold">Expert • 95%</span>
+                    </div>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-2.5 rounded-xl bg-ops-emerald/15 text-ops-emerald border border-ops-emerald/30">
+                                <i data-lucide="activity" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">04 / ITSM & SLA</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-2">ITSM, Monitoring & SLA</h3>
+                        <p class="text-xs text-slate-400 mb-4">Pengelolaan tiket insiden, pelacakan aset ribuan unit, serta pemantauan proaktif.</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">ITIL Incident & SLA</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Ticketing Helpdesk</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">Zabbix / PRTG Monitor</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">IT Asset Management</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">AnyDesk / RDP Remote</span>
+                            <span class="px-2.5 py-1 rounded-md bg-carbon-800 border border-white/10 text-xs text-slate-200">RCA Documentation</span>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-slate-400">SLA Compliance</span>
+                        <span class="text-ops-emerald font-semibold">Consistent • 99.8%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOWCASE PROYEK DENGAN MOTION VIDEO (CORE FEATURE) -->
+    <section id="proyek" class="py-20 border-t border-white/10 section-matrix-veil">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header & Filter -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wings-red/15 border border-wings-red/40 text-rose-300 font-mono text-xs mb-3">
+                        <span class="w-2 h-2 rounded-full bg-wings-red animate-ping"></span>
+                        <span>INTERACTIVE MOTION VIDEO SHOWCASE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Proyek Unggulan & <span class="text-wings-red">Motion Video</span> Operasional
+                    </h2>
+                    <p class="text-slate-400 mt-2.5 text-sm sm:text-base">
+                        Setiap proyek dilengkapi simulasi <strong class="text-slate-200">Motion Video 60fps real-time</strong> yang memvisualisasikan arsitektur teknis & dampak solusi. Anda juga dapat mengunggah file video <code class="text-ops-cyan bg-carbon-800 px-1.5 py-0.5 rounded">.mp4 / .webm</code> dokumentasi asli Anda pada setiap kartu proyek.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="project-filters" class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-wings-red text-white shadow-lg shadow-wings-red/25 transition">
+                        Semua Proyek (5)
+                    </button>
+                    <button onclick="filterProjects('warehouse')" data-filter="warehouse" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-carbon-800 text-slate-300 hover:text-white border border-white/10 transition">
+                        Warehouse IT
+                    </button>
+                    <button onclick="filterProjects('endpoint')" data-filter="endpoint" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-carbon-800 text-slate-300 hover:text-white border border-white/10 transition">
+                        Endpoint & SAP
+                    </button>
+                    <button onclick="filterProjects('network')" data-filter="network" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-carbon-800 text-slate-300 hover:text-white border border-white/10 transition">
+                        Network & Infra
+                    </button>
+                    <button onclick="filterProjects('helpdesk')" data-filter="helpdesk" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-carbon-800 text-slate-300 hover:text-white border border-white/10 transition">
+                        Helpdesk & SLA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Rendered via JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TIMELINE PENGALAMAN KERJA & SERTIFIKASI -->
+    <section id="pengalaman" class="py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left: Career Timeline -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wings-red/10 border border-wings-red/30 text-wings-red font-mono text-xs mb-3">
+                        <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                        <span>CAREER TRACK RECORD</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-8">
+                        Pengalaman Profesional
+                    </h2>
+
+                    <div class="relative pl-6 sm:pl-8 border-l-2 border-carbon-700 space-y-10">
+                        <!-- Role 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-wings-red ring-4 ring-wings-red/20"></span>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-wings-red/15 text-rose-300 border border-wings-red/30 font-mono text-xs font-semibold">
+                                        2022 — Sekarang
+                                    </span>
+                                    <span class="text-xs font-mono text-ops-emerald flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-ops-emerald"></span> Full-Time • On-Site
+                                    </span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">IT Technical Support Engineer</h3>
+                                <p class="text-sm font-medium text-rose-400 mb-3">Wings Group Indonesia — FMCG Manufacturing & Distribution</p>
+                                <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+                                    <li>Menangani eskalasi teknis L1/L2 untuk <strong class="text-white">650+ endpoint</strong> (PC Office, Shop-Floor Terminal, RF Handheld Scanner, dan Zebra Industrial Printer) dengan rata-rata pencapaian SLA <strong class="text-ops-emerald">99.8%</strong>.</li>
+                                    <li>Mengelola instalasi, patch, dan troubleshooting <strong class="text-white">SAP GUI Client</strong>, Active Directory Domain Join, GPO, serta konfigurasi email Microsoft 365/Exchange.</li>
+                                    <li>Melakukan preventive maintenance berkala ruang server pabrik, switch VLAN Cisco/MikroTik, Access Point gudang logistik, serta jaringan IP CCTV.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-1 w-4 h-4 rounded-full bg-ops-cyan ring-4 ring-ops-cyan/15"></span>
+                            <div class="glass-card rounded-2xl p-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="px-2.5 py-1 rounded-md bg-carbon-800 text-slate-300 border border-white/10 font-mono text-xs">
+                                        2020 — 2022
+                                    </span>
+                                    <span class="text-xs font-mono text-slate-400">2 Tahun</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">IT Infrastructure & Helpdesk Specialist</h3>
+                                <p class="text-sm font-medium text-ops-cyan mb-3">PT Mitrakom Solusi Industri (Logistics & Retail Support)</p>
+                                <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside leading-relaxed">
+                                    <li>Memimpin migrasi sistem operasi Windows 10/11 Pro dan standardisasi keamanan endpoint pada 300+ unit komputer operasional.</li>
+                                    <li>Merancang struktur cabling LAN Cat6, konfigurasi MikroTik Failover Dual-ISP, dan VPN site-to-site antar kantor cabang.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Certifications & Education -->
+                <div class="lg:col-span-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ops-emerald/10 border border-ops-emerald/30 text-ops-emerald font-mono text-xs mb-3">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span>CREDENTIALS & CERTIFICATIONS</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-8">
+                        Sertifikasi & Lisensi
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl p-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-wings-red/15 border border-wings-red/30 flex items-center justify-center text-wings-red shrink-0">
+                                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-white text-sm">Cisco Certified Network Associate (CCNA)</h4>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Routing, Switching, VLAN Enterprise & Wireless Fundamentals</p>
+                                <span class="inline-block mt-2 font-mono text-[11px] text-ops-emerald">Verified Credential • Cisco</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-ops-cyan/15 border border-ops-cyan/30 flex items-center justify-center text-ops-cyan shrink-0">
+                                <i data-lucide="router" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">MikroTik Certified Network Associate (MTCNA)</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Bandwidth Management, Firewall Filter, VPN & Failover Link</p>
+                                <span class="inline-block mt-2 font-mono text-[11px] text-ops-cyan">Verified Credential • MikroTik</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+                                <i data-lucide="laptop" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Microsoft 365 Certified: Endpoint Administrator</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Active Directory, Group Policy, Windows Deployment & Security</p>
+                                <span class="inline-block mt-2 font-mono text-[11px] text-amber-400">Verified Credential • Microsoft</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-ops-emerald/15 border border-ops-emerald/30 flex items-center justify-center text-ops-emerald shrink-0">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">CompTIA A+ & ITIL v4 Foundation Practices</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">IT Service Management, SLA Governance & Hardware Diagnostics</p>
+                                <span class="inline-block mt-2 font-mono text-[11px] text-ops-emerald">Enterprise ITSM Standard</span>
+                            </div>
+                        </div>
+
+                        <!-- Education Box -->
+                        <div class="p-5 rounded-2xl bg-carbon-900/90 border border-white/10 mt-6">
+                            <span class="font-mono text-[11px] text-slate-400 uppercase">Pendidikan Formal</span>
+                            <h4 class="font-bold text-white text-base mt-1">S1 Teknik Informatika / Sistem Komputer</h4>
+                            <p class="text-xs text-slate-400 mt-1">Fokus pada Jaringan Komputer, Sistem Operasi & Arsitektur Enterprise</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK & FORM KOLABORASI -->
+    <section id="kontak" class="py-20 border-t border-white/10 section-matrix-veil">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-wings-red/15 border border-wings-red/30 text-rose-300 font-mono text-xs mb-3">
+                            <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                            <span>DIRECT COMMUNICATION CHANNEL</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                            Siap Berdiskusi & Berkolaborasi
+                        </h2>
+                        <p class="text-slate-400 mt-3 text-sm leading-relaxed">
+                            Terbuka untuk diskusi profesional seputar infrastruktur IT manufaktur FMCG, optimasi jaringan gudang, peluang karir enterprise, maupun pertukaran wawasan teknis.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Email -->
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-wings-red/15 border border-wings-red/30 flex items-center justify-center text-wings-red shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-400 font-mono">Email Profesional</p>
+                                    <a id="contact-email-link" href="mailto:aditya.it@wings-ops.id" class="text-sm font-semibold text-white hover:text-rose-400 truncate block">aditya.it@wings-ops.id</a>
+                                </div>
+                            </div>
+                            <button onclick="copyContactText('email')" class="px-2.5 py-1.5 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-xs font-mono text-slate-300 border border-white/10 shrink-0">
+                                Salin
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-ops-cyan/15 border border-ops-cyan/30 flex items-center justify-center text-ops-cyan shrink-0">
+                                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-400 font-mono">LinkedIn Profile</p>
+                                    <a id="contact-linkedin-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-ops-cyan truncate block">linkedin.com/in/aditya-it-support</a>
+                                </div>
+                            </div>
+                            <a id="contact-linkedin-btn" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-carbon-800 hover:bg-carbon-700 text-xs font-mono text-slate-300 border border-white/10 shrink-0">
+                                Buka
+                            </a>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-ops-emerald/15 border border-ops-emerald/30 flex items-center justify-center text-ops-emerald shrink-0">
+                                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-400 font-mono">WhatsApp / Fast Response</p>
+                                    <span id="contact-wa-text" class="text-sm font-semibold text-white truncate block">+62 812-8899-7744</span>
+                                </div>
+                            </div>
+                            <a id="contact-wa-btn" href="https://wa.me/6281288997744" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-ops-emerald/20 hover:bg-ops-emerald/30 text-xs font-mono text-ops-emerald border border-ops-emerald/30 shrink-0">
+                                Chat
+                            </a>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-carbon-800 border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-mono">Basis Operasional</p>
+                                <p id="contact-location-text" class="text-sm font-semibold text-white">Jakarta & Jawa Timur, Indonesia (Wings Group Corridor)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="collab-form" onsubmit="handleContactSubmit(event)" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Kirim Pesan / Tiket Kolaborasi</h3>
+                                <p class="text-xs text-slate-400">Respons cepat layaknya standar SLA Priority-1.</p>
+                            </div>
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-ops-emerald/15 text-ops-emerald border border-ops-emerald/30">READY</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-300 mb-1.5">Nama Lengkap *</label>
+                                <input type="text" id="sender-name" required placeholder="Budi Santoso" class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:outline-none focus:border-wings-red transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-300 mb-1.5">Email / Perusahaan *</label>
+                                <input type="email" id="sender-email" required placeholder="budi@perusahaan.co.id" class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:outline-none focus:border-wings-red transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-300 mb-1.5">Topik Diskusi</label>
+                            <select id="sender-topic" class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:outline-none focus:border-wings-red transition">
+                                <option value="Peluang Karir / Rekrutmen IT">Peluang Karir / Rekrutmen IT Enterprise</option>
+                                <option value="Konsultasi Jaringan Pabrik & Gudang">Diskusi Infrastruktur Pabrik & Gudang FMCG</option>
+                                <option value="Kolaborasi Proyek IT Support">Kolaborasi Proyek Deployment / Migrasi Sistem</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-slate-300 mb-1.5">Detail Pesan *</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Tuliskan pesan atau kebutuhan kolaborasi Anda..." class="w-full px-4 py-3 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:outline-none focus:border-wings-red transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-wings-red to-rose-700 hover:from-rose-600 hover:to-rose-800 text-white font-semibold text-sm shadow-lg shadow-wings-red/25 flex items-center justify-center gap-2 transition">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Pesan Sekarang</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ENTERPRISE MULTI-COLUMN FOOTER                            -->
+    <!-- ========================================================= -->
+    <footer class="relative footer-enterprise-glass text-slate-400 overflow-hidden">
+        <!-- Subtle Top Gradient Divider (Corporate Red -> Cyan -> Matrix Emerald) -->
+        <div class="w-full h-[2px] bg-gradient-to-r from-wings-red via-ops-cyan/60 to-[#00ff41]"></div>
+
+        <!-- Subtle Ambient Corner Glows inside Footer -->
+        <div class="absolute -top-24 left-12 w-72 h-72 bg-wings-red/10 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-12 w-72 h-72 bg-[#00ff41]/10 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 relative z-10">
+            
+            <!-- A) TOP ACTION BANNER -->
+            <div class="rounded-2xl bg-gradient-to-r from-carbon-900/95 via-carbon-800/90 to-carbon-900/95 border border-white/10 p-5 sm:p-6 mb-12 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono text-ops-emerald">
+                        <span class="w-2 h-2 rounded-full bg-ops-emerald status-pulse"></span>
+                        <span>Ready for Enterprise IT Operations & Escalation Support</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">
+                        Butuh Dukungan Infrastruktur IT Manufaktur FMCG atau Kolaborasi Teknis?
+                    </h3>
+                    <p class="text-xs font-mono text-slate-400 flex flex-wrap items-center gap-2">
+                        <span>Operational Zone: <strong class="text-slate-200">Asia/Jakarta (UTC+7)</strong></span>
+                        <span class="text-white/20">•</span>
+                        <span id="footer-live-clock" class="text-ops-cyan">WIB --:--:--</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a id="footer-cta-wa" href="https://wa.me/6281288997744" target="_blank" rel="noopener noreferrer"
+                       class="h-10 px-4 rounded-xl bg-ops-emerald/15 hover:bg-ops-emerald/25 text-ops-emerald border border-ops-emerald/35 text-xs font-semibold inline-flex items-center gap-2 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Hubungi via WhatsApp</span>
+                    </a>
+                    <a id="footer-cta-email" href="mailto:aditya.it@wings-ops.id"
+                       class="h-10 px-4 rounded-xl bg-gradient-to-r from-wings-red to-rose-700 hover:from-rose-600 hover:to-rose-800 text-white shadow-lg shadow-wings-red/20 text-xs font-semibold inline-flex items-center gap-2 transition">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Kirim Email</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- B) MAIN 4-COLUMN PROPORTIONAL GRID (1 col mobile, 2 cols tablet, 12-col weighted 4 cols desktop) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
+                
+                <!-- Kolom 1: Identitas & Ringkasan (Lebih Lebar: 4 dari 12 kolom) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-wings-red via-rose-600 to-rose-900 flex items-center justify-center shadow-lg shadow-wings-red/25 border border-white/20 shrink-0">
+                            <span id="footer-initials" class="font-mono font-bold text-white text-sm tracking-wider">AP</span>
+                        </div>
+                        <div class="min-w-0">
+                            <h4 id="footer-brand-name" class="text-base font-bold text-white truncate">Aditya Pratama</h4>
+                            <p class="text-xs text-rose-400 font-medium truncate">IT Technical Support Engineer — Wings Group Indonesia</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+                        Berdedikasi menjaga reliabilitas infrastruktur jaringan pabrik 24/7, kelancaran konektivitas RF Warehouse Management System (WMS), manajemen ratusan endpoint Active Directory, dan dukungan klien ERP SAP di industri FMCG berskala nasional.
+                    </p>
+
+                    <!-- Core Enterprise Tech Badges -->
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                        <span class="px-2.5 py-1 rounded-lg bg-ops-emerald/10 border border-ops-emerald/30 text-[11px] font-mono text-ops-emerald font-semibold">
+                            SLA 99.9% Target
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[11px] font-mono text-slate-200">
+                            Infrastructure
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-wings-red/10 border border-wings-red/30 text-[11px] font-mono text-rose-300">
+                            ERP/SAP Support
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Cepat (2 dari 12 kolom) -->
+                <div class="lg:col-span-2 space-y-3.5">
+                    <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-wings-red"></span>
+                        <span>Navigasi Cepat</span>
+                    </h5>
+                    <ul class="space-y-2.5 text-xs sm:text-[13px]">
+                        <li>
+                            <a href="#beranda" class="group inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-wings-red/70 group-hover:translate-x-0.5 transition-transform"></i>
+                                <span>Profil & Ringkasan</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#keahlian" class="group inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-wings-red/70 group-hover:translate-x-0.5 transition-transform"></i>
+                                <span>Kompetensi Teknis</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#proyek" class="group inline-flex items-center gap-1.5 text-slate-400 hover:text-rose-300 transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-wings-red group-hover:translate-x-0.5 transition-transform"></i>
+                                <span>Showcase Motion Video</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#pengalaman" class="group inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-wings-red/70 group-hover:translate-x-0.5 transition-transform"></i>
+                                <span>Jejak Pengalaman</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#kontak" class="group inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-wings-red/70 group-hover:translate-x-0.5 transition-transform"></i>
+                                <span>Kontak & Kolaborasi</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Spesialisasi Support (3 dari 12 kolom) -->
+                <div class="lg:col-span-3 space-y-3.5">
+                    <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ops-cyan"></span>
+                        <span>Spesialisasi Support</span>
+                    </h5>
+                    <ul class="space-y-2.5 text-xs sm:text-[13px]">
+                        <li class="flex items-start gap-2.5 text-slate-300">
+                            <i data-lucide="headset" class="w-4 h-4 text-ops-cyan shrink-0 mt-0.5"></i>
+                            <span>L1–L3 Helpdesk & Escalation</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-300">
+                            <i data-lucide="network" class="w-4 h-4 text-ops-emerald shrink-0 mt-0.5"></i>
+                            <span>LAN/WAN, Cisco & MikroTik</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-300">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                            <span>Active Directory & M365</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-slate-300">
+                            <i data-lucide="scan-barcode" class="w-4 h-4 text-wings-red shrink-0 mt-0.5"></i>
+                            <span>Plant & Distribution IT Ops</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak Terhubung - Auto Synced with Edit Profile (3 dari 12 kolom) -->
+                <div class="lg:col-span-3 space-y-3.5">
+                    <h5 class="text-xs font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#00ff41]"></span>
+                        <span>Kontak Terhubung</span>
+                    </h5>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>
+                            <a id="footer-email-link" href="mailto:aditya.it@wings-ops.id" class="flex items-center gap-2.5 group text-slate-300 hover:text-white transition min-w-0">
+                                <span class="w-8 h-8 rounded-lg bg-wings-red/15 border border-wings-red/30 flex items-center justify-center text-wings-red shrink-0 group-hover:bg-wings-red group-hover:text-white transition">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span id="footer-email-text" class="truncate">aditya.it@wings-ops.id</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a id="footer-wa-link" href="https://wa.me/6281288997744" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 group text-slate-300 hover:text-white transition min-w-0">
+                                <span class="w-8 h-8 rounded-lg bg-ops-emerald/15 border border-ops-emerald/30 flex items-center justify-center text-ops-emerald shrink-0 group-hover:bg-ops-emerald group-hover:text-carbon-950 transition">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span id="footer-wa-text" class="truncate">+62 812-8899-7744</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a id="footer-linkedin-link" href="https://linkedin.com/in/aditya-it-support" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 group text-slate-300 hover:text-white transition min-w-0">
+                                <span class="w-8 h-8 rounded-lg bg-ops-cyan/15 border border-ops-cyan/30 flex items-center justify-center text-ops-cyan shrink-0 group-hover:bg-ops-cyan group-hover:text-carbon-950 transition">
+                                    <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <span id="footer-linkedin-text" class="truncate">linkedin.com/in/aditya-it-support</span>
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-2.5 text-slate-300 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            </span>
+                            <span id="footer-location-text" class="truncate">Jakarta & Jawa Timur, Indonesia</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- C) BOTTOM SUB-FOOTER BAR -->
+            <div class="pt-6 border-t border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+                <!-- Left: Dynamic Copyright -->
+                <div class="text-slate-400 text-center md:text-left">
+                    © 2026 <strong id="footer-name" class="text-white font-semibold">Aditya Pratama</strong> <span class="text-white/25">•</span> Personal IT Engineering Portfolio
+                </div>
+
+                <!-- Center: System Telemetry Status -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] font-mono text-[11px] text-slate-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff41] animate-pulse"></span>
+                    <span>SYSTEM ONLINE</span>
+                    <span class="text-white/20">•</span>
+                    <span id="footer-matrix-telemetry" class="text-[#00ff41]">MATRIX CANVAS 60FPS</span>
+                </div>
+
+                <!-- Right: Back to Top Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openEditProfileModal()" class="text-slate-400 hover:text-white font-mono text-[11px] transition">
+                        Kustomisasi
+                    </button>
+                    <a href="#beranda" class="h-8 px-3.5 rounded-xl bg-white/[0.05] hover:bg-wings-red/20 border border-white/10 hover:border-wings-red/40 text-slate-200 hover:text-white font-mono text-[11px] inline-flex items-center gap-1.5 transition">
+                        <span>Kembali ke Atas</span>
+                        <span>↑</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    </div> <!-- End Main Content Wrapper Above Matrix Canvas -->
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: FULLSCREEN PROJECT DETAIL & MOTION VIDEO PLAYER  -->
+    <!-- ========================================================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="glass-card w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/15 shadow-2xl">
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-20 bg-carbon-900/95 backdrop-blur-md px-5 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-proj-badge" class="px-2.5 py-0.5 rounded bg-wings-red/20 text-rose-300 border border-wings-red/30 font-mono text-xs">CATEGORY</span>
+                    <span class="font-mono text-xs text-slate-400 hidden sm:inline">MOTION VIDEO PREVIEW</span>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-carbon-800 hover:bg-wings-red text-slate-300 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+                <!-- Wide Widescreen Motion Video Container -->
+                <div class="relative rounded-2xl overflow-hidden bg-carbon-950 border border-white/10 aspect-video">
+                    <canvas id="modal-motion-canvas" class="w-full h-full block"></canvas>
+                    <video id="modal-custom-video" class="w-full h-full object-cover hidden" playsinline loop></video>
+
+                    <!-- Controls Bar Overlay -->
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 flex flex-col gap-2">
+                        <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" onclick="seekModalVideo(event)">
+                            <div id="modal-progress-bar" class="h-full bg-wings-red w-1/3 transition-all duration-150"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs font-mono text-slate-200">
+                            <div class="flex items-center gap-3">
+                                <button onclick="toggleModalPlay()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-wings-red text-white flex items-center gap-1.5 transition">
+                                    <span id="modal-play-label">Pause</span>
+                                </button>
+                                <span id="modal-time-code">00:08 / 00:24 • 60FPS</span>
+                            </div>
+                            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-carbon-800/90 hover:bg-carbon-700 border border-white/15 text-ops-cyan flex items-center gap-1.5 transition">
+                                <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="uploadVideoForActiveModal(event)">
+                                <span>Ganti File .MP4 Lokal</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Details -->
+                <div>
+                    <h3 id="modal-proj-title" class="text-xl sm:text-2xl font-extrabold text-white">Judul Proyek</h3>
+                    <p id="modal-proj-summary" class="text-slate-300 text-sm mt-2 leading-relaxed"></p>
+                </div>
+
+                <!-- Problem / Solution / Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-carbon-900/90 border border-white/5">
+                        <span class="font-mono text-[11px] text-rose-400 uppercase font-semibold">1. Tantangan (Problem)</span>
+                        <p id="modal-proj-problem" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-carbon-900/90 border border-white/5">
+                        <span class="font-mono text-[11px] text-ops-cyan uppercase font-semibold">2. Solusi Teknis</span>
+                        <p id="modal-proj-solution" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-carbon-900/90 border border-ops-emerald/20">
+                        <span class="font-mono text-[11px] text-ops-emerald uppercase font-semibold">3. Dampak & Hasil (Metrics)</span>
+                        <p id="modal-proj-impact" class="text-xs text-slate-200 font-medium mt-2 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="pt-2 border-t border-white/10">
+                    <span class="text-xs font-mono text-slate-400 block mb-2">Teknologi & Perangkat yang Digunakan:</span>
+                    <div id="modal-proj-tools" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: EDIT PROFIL & CUSTOM MOTION VIDEO (.MP4 / URL)   -->
+    <!-- ========================================================= -->
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
+        <div class="glass-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 shadow-2xl">
+            <div class="sticky top-0 z-20 bg-carbon-900/95 px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="user-cog" class="w-5 h-5 text-wings-red"></i>
+                    <h3 class="font-bold text-white text-base">Kustomisasi Profil & Video Proyek</h3>
+                </div>
+                <button onclick="closeEditProfileModal()" class="p-1.5 rounded-lg bg-carbon-800 hover:bg-wings-red text-slate-300 hover:text-white transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveProfileChanges(event)" class="p-6 space-y-5">
+                <div class="p-3.5 rounded-xl bg-ops-cyan/10 border border-ops-cyan/30 text-xs text-slate-200 leading-relaxed">
+                    Sesuaikan identitas pribadi Anda di bawah ini. Perubahan tersimpan otomatis di browser Anda (<code class="text-ops-cyan">localStorage</code>). Anda juga dapat memasukkan URL video <strong>.mp4/.webm</strong> atau memilih file video lokal dari komputer/HP Anda untuk setiap proyek.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Nama Lengkap</label>
+                        <input type="text" id="edit-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:border-wings-red focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Inisial Logo (2 Huruf)</label>
+                        <input type="text" id="edit-initials" maxlength="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white uppercase font-mono focus:border-wings-red focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Email Profesional</label>
+                        <input type="email" id="edit-email" required class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:border-wings-red focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Nomor WhatsApp</label>
+                        <input type="text" id="edit-wa" required placeholder="+62 812-xxxx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:border-wings-red focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">URL LinkedIn</label>
+                        <input type="text" id="edit-linkedin" required class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:border-wings-red focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Lokasi Operasional</label>
+                        <input type="text" id="edit-location" required class="w-full px-3.5 py-2.5 rounded-xl bg-carbon-950 border border-white/10 text-sm text-white focus:border-wings-red focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Custom Video URL / Upload per Project -->
+                <div class="pt-3 border-t border-white/10 space-y-3">
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-rose-400 font-semibold">Custom File/URL Motion Video (.MP4 / .WebM) Per Proyek</h4>
+                    <div id="custom-video-inputs" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button type="button" onclick="resetDefaultProfile()" class="px-4 py-2.5 rounded-xl bg-carbon-800 hover:bg-carbon-700 text-xs font-mono text-slate-300 border border-white/10">
+                        Reset Default
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-wings-red hover:bg-wings-darkred text-xs font-semibold text-white shadow-lg shadow-wings-red/25">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION BOX (NO ALERT()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel px-4 py-3.5 rounded-2xl border border-ops-emerald/40 shadow-2xl flex items-center gap-3 max-w-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-ops-emerald shrink-0"></span>
+            <p id="toast-message" class="text-xs sm:text-sm text-white font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: MOTION VIDEO ENGINE, PROJECTS & INTERACTIVITY -->
+    <!-- ========================================================= -->
+    <script>
+        // =========================================================
+        // 0. FULL-SCREEN GREEN FALLING MATRIX DIGITAL RAIN ENGINE
+        // =========================================================
+        const matrixModes = [
+            { name: "ON", opacity: 0.42, running: true, telemetry: "ACTIVE (NORMAL)" },
+            { name: "HIGH", opacity: 0.72, running: true, telemetry: "ACTIVE (HIGH)" },
+            { name: "SUBTLE", opacity: 0.20, running: true, telemetry: "ACTIVE (SUBTLE)" },
+            { name: "PAUSED", opacity: 0.14, running: false, telemetry: "PAUSED" },
+            { name: "OFF", opacity: 0, running: false, telemetry: "DISABLED" }
+        ];
+        let currentMatrixModeIdx = 0;
+
+        function initMatrixRainBackground() {
+            const canvas = document.getElementById('matrix-rain-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            // Authentic Katakana + Binary 0/1 + IT Hex/SysOps Symbols
+            const matrixChars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン01010101ABCDEF<>[]{}/\\#$%&@*+-=;:SAP_VLAN_AD_SLA";
+            const charArray = matrixChars.split("");
+            const fontSize = 15;
+            let columns = 0;
+            let drops = [];
+            let speeds = [];
+
+            function setupDimensions() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const newCols = Math.ceil(window.innerWidth / fontSize);
+                const prevDrops = drops.slice();
+                const prevSpeeds = speeds.slice();
+                columns = newCols;
+                drops = [];
+                speeds = [];
+
+                for (let i = 0; i < columns; i++) {
+                    drops[i] = prevDrops[i] !== undefined ? prevDrops[i] : Math.random() * -50;
+                    speeds[i] = prevSpeeds[i] !== undefined ? prevSpeeds[i] : (0.55 + Math.random() * 0.75);
+                }
+
+                // Initial dark base coat
+                ctx.fillStyle = '#05080B';
+                ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+            }
+
+            setupDimensions();
+            window.addEventListener('resize', setupDimensions);
+
+            let lastMatrixStep = 0;
+            const frameInterval = 38; // Smooth cinematic falling cadence (~26 steps/sec rendered on rAF)
+
+            function renderMatrixFrame(timestamp) {
+                const mode = matrixModes[currentMatrixModeIdx];
+
+                if (mode.running && timestamp - lastMatrixStep >= frameInterval) {
+                    lastMatrixStep = timestamp;
+                    const w = window.innerWidth;
+                    const h = window.innerHeight;
+
+                    // Translucent dark carbon fade creates glowing emerald trails
+                    ctx.fillStyle = 'rgba(5, 8, 11, 0.085)';
+                    ctx.fillRect(0, 0, w, h);
+
+                    ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
+
+                    for (let i = 0; i < columns; i++) {
+                        const yPos = Math.floor(drops[i]) * fontSize;
+                        if (yPos > -fontSize) {
+                            const char = charArray[Math.floor(Math.random() * charArray.length)];
+                            const xPos = i * fontSize;
+
+                            // Previous trail character glow in emerald Matrix green
+                            if (yPos - fontSize > 0) {
+                                const trailChar = charArray[Math.floor(Math.random() * charArray.length)];
+                                ctx.fillStyle = Math.random() > 0.35 ? '#00cc33' : '#008f11';
+                                ctx.fillText(trailChar, xPos, yPos - fontSize);
+                            }
+
+                            // Leading bright neon green / mint white head character
+                            ctx.fillStyle = Math.random() > 0.25 ? '#a7f3d0' : '#00ff41';
+                            ctx.fillText(char, xPos, yPos);
+                        }
+
+                        // Advance drop downward
+                        drops[i] += speeds[i];
+
+                        // Reset drop back to top randomly after crossing bottom
+                        if (drops[i] * fontSize > h && Math.random() > 0.972) {
+                            drops[i] = Math.random() * -18;
+                            speeds[i] = 0.55 + Math.random() * 0.75;
+                        }
+                    }
+                }
+
+                requestAnimationFrame(renderMatrixFrame);
+            }
+
+            requestAnimationFrame(renderMatrixFrame);
+        }
+
+        function cycleMatrixMode() {
+            currentMatrixModeIdx = (currentMatrixModeIdx + 1) % matrixModes.length;
+            const mode = matrixModes[currentMatrixModeIdx];
+
+            const canvas = document.getElementById('matrix-rain-canvas');
+            const label = document.getElementById('matrix-fx-label');
+            const dot = document.getElementById('matrix-fx-dot');
+            const btn = document.getElementById('matrix-fx-btn');
+            const tel = document.getElementById('telemetry-matrix-state');
+
+            if (canvas) canvas.style.opacity = mode.opacity;
+            if (label) label.textContent = `Matrix: ${mode.name}`;
+            if (tel) {
+                tel.textContent = mode.telemetry;
+                tel.className = mode.running ? 'text-[#00ff41]' : 'text-slate-400';
+            }
+
+            const footerMatrixTel = document.getElementById('footer-matrix-telemetry');
+            if (footerMatrixTel) {
+                footerMatrixTel.textContent = mode.running ? `MATRIX CANVAS 60FPS (${mode.name})` : `MATRIX CANVAS (${mode.name})`;
+                footerMatrixTel.className = mode.running ? 'text-[#00ff41]' : 'text-slate-400';
+            }
+
+            if (dot && btn) {
+                if (mode.running) {
+                    dot.className = 'w-2 h-2 rounded-full bg-[#00ff41] animate-pulse shrink-0';
+                    btn.classList.add('text-[#00ff41]', 'border-[#00ff41]/30');
+                    btn.classList.remove('text-slate-400', 'border-white/10');
+                } else {
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-500 shrink-0';
+                    btn.classList.remove('text-[#00ff41]', 'border-[#00ff41]/30');
+                    btn.classList.add('text-slate-400', 'border-white/10');
+                }
+            }
+
+            showToast(`Latar Matrix Digital Rain: ${mode.name}`);
+        }
+
+        // 1. Default Personal Profile State
+        const defaultProfile = {
+            name: "Aditya Pratama",
+            initials: "AP",
+            email: "aditya.it@wings-ops.id",
+            wa: "+62 812-8899-7744",
+            linkedin: "https://linkedin.com/in/aditya-it-support",
+            location: "Jakarta & Jawa Timur, Indonesia (Wings Group Corridor)"
+        };
+
+        let userProfile = JSON.parse(localStorage.getItem('wings_it_profile')) || { ...defaultProfile };
+
+        // 2. Showcase Projects Data (5 Enterprise Projects at Wings Group Indonesia)
+        const projectsData = [
+            {
+                id: "proj-wms",
+                category: "warehouse",
+                badge: "Warehouse IT & RF",
+                title: "Modernisasi Wi-Fi Roaming Gudang Distribusi & Optimasi RF Scanner WMS",
+                duration: 24,
+                motionType: "warehouse_rf",
+                customVideoUrl: "",
+                summary: "Redesain penempatan Industrial Access Point pada lorong high-rack gudang logistik FMCG untuk mengeliminasi putus koneksi saat proses barcode picking menggunakan Zebra RF Handheld.",
+                problem: "Operator forklift dan picker mengalami session drop SAP/WMS pada lorong rak tinggi akibat blind-spot sinyal dan handoff roaming antar AP yang lambat (>1.5 detik).",
+                solution: "Site survey Ekahau, pemasangan Industrial Dual-Band AP dengan protokol Fast Roaming 802.11k/v/r, tuning channel non-overlapping, dan kalibrasi Zebra MC3300 & Printer ZT411.",
+                impact: "Packet loss turun hingga <0.05%, kecepatan transaksi scan inbound/outbound meningkat 38%, dan zero komplain putus sesi WMS.",
+                tools: ["Cisco / Ruckus Industrial AP", "802.11r Fast Roaming", "Zebra RF Scanner", "Zebra ZT411 Thermal", "VLAN Warehouse"]
+            },
+            {
+                id: "proj-sap-ad",
+                category: "endpoint",
+                badge: "Endpoint & SAP GUI",
+                title: "Deployment Massal & Standardisasi 500+ Endpoint, Active Directory & SAP GUI",
+                duration: 20,
+                motionType: "sap_deployment",
+                customVideoUrl: "",
+                summary: "Otomasi instalasi OS Windows Enterprise, integrasi Domain Active Directory, kebijakan keamanan GPO, dan distribusi file konfigurasi SAP Logon terpusat.",
+                problem: "Setup PC/Laptop baru memakan waktu 3,5 jam per unit secara manual dan sering terjadi ketidaksesuaian parameter koneksi SAP GUI antar departemen pabrik & kantor.",
+                solution: "Membangun Golden Image deployment server, script otomatis distribusi saplogon.ini via Group Policy Preferences, serta standarisasi EDR Antivirus & BitLocker.",
+                impact: "Waktu provisioning turun drastis dari 3,5 jam menjadi 28 menit/unit (efisiensi 86%) dengan kepatuhan patch keamanan 99.4%.",
+                tools: ["Windows Server AD", "Group Policy (GPO)", "SAP GUI 8.0 Client", "OS Deployment Imaging", "Endpoint EDR"]
+            },
+            {
+                id: "proj-plant-noc",
+                category: "network",
+                badge: "Network & Plant Infra",
+                title: "Sistem Monitoring Server Room, Segmentasi VLAN Pabrik & IP CCTV Reliability",
+                duration: 26,
+                motionType: "plant_noc",
+                customVideoUrl: "",
+                summary: "Implementasi dashboard pemantauan proaktif 24/7 untuk kesehatan switch distribusi pabrik, UPS server lokal, sensor suhu rak, serta 120+ titik kamera IP CCTV.",
+                problem: "Gangguan switch produksi atau overheating rak server di area pabrik baru terdeteksi setelah user melapor, berisiko menghambat pencatatan batch produksi.",
+                solution: "Memisahkan trafik Office, Shop-Floor Mesin, dan CCTV ke dalam VLAN terisolasi menggunakan Cisco/MikroTik, ditambah Zabbix SNMP alert langsung ke Telegram tim IT On-Duty.",
+                impact: "Deteksi dini anomali jaringan <30 detik sebelum berdampak ke user, menjaga uptime jaringan pabrik di angka 99.92%.",
+                tools: ["Zabbix SNMP Monitor", "Cisco Catalyst VLAN", "MikroTik Failover", "Fortinet VPN", "Hikvision NVR IP"]
+            },
+            {
+                id: "proj-sla-helpdesk",
+                category: "helpdesk",
+                badge: "Helpdesk & SLA",
+                title: "Transformasi IT Helpdesk Ticketing, Asset Tagging QR & Akselerasi SLA",
+                duration: 18,
+                motionType: "sla_dashboard",
+                customVideoUrl: "",
+                summary: "Digitalisasi pencatatan insiden harian, pelabelan QR Code seluruh aset IT kantor & pabrik, serta pembuatan Knowledge Base mandiri untuk isu berulang.",
+                problem: "Permintaan support masuk secara acak melalui chat personal tanpa prioritas jelas, menyulitkan pelacakan histori kerusakan perangkat dan audit SLA bulanan.",
+                solution: "Menerapkan portal ticketing berbasis prioritas (P1 Pabrik/Gudang, P2 ERP/SAP, P3 Reguler), integrasi QR Asset Tag pada tiap PC/Printer, serta SOP First-Call Resolution.",
+                impact: "Rata-rata waktu respons tiket (MTTR) turun 45% dan tingkat penyelesaian sesuai target SLA mencapai 99.8%.",
+                tools: ["ITSM Ticketing Portal", "ITIL v4 SLA Matrix", "QR Asset Inventory", "Remote Support RDP", "RCA Analytics"]
+            },
+            {
+                id: "proj-wan-failover",
+                category: "network",
+                badge: "Network & Security",
+                title: "High-Availability Dual-WAN & IPSec VPN Depo Distribusi ke Head Office",
+                duration: 22,
+                motionType: "wan_vpn",
+                customVideoUrl: "",
+                summary: "Arsitektur koneksi ganda otomatis (Primary Fiber + Backup Wireless/Secondary ISP) terenkripsi untuk menjamin transaksi faktur & sinkronisasi stok depo tidak pernah terputus.",
+                problem: "Gangguan FO cut dari salah satu provider ISP dapat menghentikan pencetakan surat jalan dan faktur pengiriman barang FMCG di depo cabang.",
+                solution: "Konfigurasi SD-WAN / Dual-WAN Recursive Gateway Check pada Fortinet & MikroTik dengan perpindahan jalur otomatis tanpa memutus tunnel IPSec ke server pusat.",
+                impact: "Failover berlangsung mulus dalam <3 detik, menghilangkan downtime operasional faktur distribusi akibat putusnya jalur internet tunggal.",
+                tools: ["FortiGate SD-WAN", "MikroTik Recursive Routing", "IPSec VPN Tunnel", "QoS Bandwidth SAP", "DNS Redundancy"]
+            }
+        ];
+
+        // Track animation state for each project card player
+        const playerStates = {};
+        let activeFilter = 'all';
+        let activeModalProjId = null;
+        let modalPlaying = true;
+        let modalProgress = 0;
+
+        // Initialize Lucide Icons & Clock
+        function initClock() {
+            const clockEl = document.getElementById('live-clock');
+            const footerClockEl = document.getElementById('footer-live-clock');
+            const update = () => {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('id-ID', { hour12: false, timeZone: 'Asia/Jakarta' });
+                if (clockEl) clockEl.textContent = `WIB ${timeStr}`;
+                if (footerClockEl) footerClockEl.textContent = `WIB ${timeStr} • ON-DUTY READY`;
+            };
+            update();
+            setInterval(update, 1000);
+        }
+
+        // Apply Profile Data to DOM (Header, Hero, Contact Section, and Multi-Column Enterprise Footer)
+        function applyProfileToUI() {
+            const initialsUpper = (userProfile.initials || 'AP').toUpperCase();
+            document.getElementById('nav-name').textContent = userProfile.name;
+            document.getElementById('nav-initials').textContent = initialsUpper;
+            document.getElementById('hero-name').textContent = userProfile.name;
+            document.getElementById('footer-name').textContent = userProfile.name;
+
+            const footerBrandName = document.getElementById('footer-brand-name');
+            const footerInitials = document.getElementById('footer-initials');
+            if (footerBrandName) footerBrandName.textContent = userProfile.name;
+            if (footerInitials) footerInitials.textContent = initialsUpper;
+
+            const mailHref = `mailto:${userProfile.email}`;
+            const emailLink = document.getElementById('contact-email-link');
+            emailLink.textContent = userProfile.email;
+            emailLink.href = mailHref;
+
+            const cleanLi = userProfile.linkedin.replace(/^https?:\/\//, '');
+            const fullLi = userProfile.linkedin.startsWith('http') ? userProfile.linkedin : `https://${userProfile.linkedin}`;
+            const liLink = document.getElementById('contact-linkedin-link');
+            const liBtn = document.getElementById('contact-linkedin-btn');
+            liLink.textContent = cleanLi;
+            liLink.href = fullLi;
+            liBtn.href = fullLi;
+
+            const digitsWa = userProfile.wa.replace(/[^0-9]/g, '');
+            const waHref = `https://wa.me/${digitsWa}`;
+            document.getElementById('contact-wa-text').textContent = userProfile.wa;
+            document.getElementById('contact-wa-btn').href = waHref;
+
+            document.getElementById('contact-location-text').textContent = userProfile.location;
+
+            // Sync Enterprise Multi-Column Footer Contacts & CTA Banner
+            const footerCtaWa = document.getElementById('footer-cta-wa');
+            const footerCtaEmail = document.getElementById('footer-cta-email');
+            const footerEmailLink = document.getElementById('footer-email-link');
+            const footerEmailText = document.getElementById('footer-email-text');
+            const footerWaLink = document.getElementById('footer-wa-link');
+            const footerWaText = document.getElementById('footer-wa-text');
+            const footerLinkedinLink = document.getElementById('footer-linkedin-link');
+            const footerLinkedinText = document.getElementById('footer-linkedin-text');
+            const footerLocationText = document.getElementById('footer-location-text');
+
+            if (footerCtaWa) footerCtaWa.href = waHref;
+            if (footerCtaEmail) footerCtaEmail.href = mailHref;
+            if (footerEmailLink) footerEmailLink.href = mailHref;
+            if (footerEmailText) footerEmailText.textContent = userProfile.email;
+            if (footerWaLink) footerWaLink.href = waHref;
+            if (footerWaText) footerWaText.textContent = userProfile.wa;
+            if (footerLinkedinLink) footerLinkedinLink.href = fullLi;
+            if (footerLinkedinText) footerLinkedinText.textContent = cleanLi;
+            if (footerLocationText) footerLocationText.textContent = userProfile.location;
+        }
+        // Mobile Menu Drawer Toggle & Close Helpers
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isHidden = menu.classList.toggle('hidden');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isHidden ? 'menu' : 'x');
+                lucide.createIcons();
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                const icon = document.getElementById('mobile-menu-icon');
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'menu');
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        // Header Scroll Progress Bar & Automatic Navigation Pill ScrollSpy
+        function initHeaderScrollSpy() {
+            const progressBar = document.getElementById('header-scroll-progress');
+            const headerEl = document.getElementById('site-header');
+            const pillLinks = document.querySelectorAll('.nav-pill-link[data-nav-section]');
+            const trackedSections = ['beranda', 'tentang', 'keahlian', 'proyek', 'pengalaman', 'kontak'];
+
+            function updateOnScroll() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+                if (progressBar) progressBar.style.width = `${pct}%`;
+
+                if (headerEl) {
+                    if (scrollTop > 16) {
+                        headerEl.classList.add('shadow-2xl', 'shadow-black/50');
+                    } else {
+                        headerEl.classList.remove('shadow-2xl', 'shadow-black/50');
+                    }
+                }
+
+                // Determine active section (maps 'tentang' into 'beranda' pill so a pill is always highlighted)
+                let currentSection = 'beranda';
+                const offsetTrigger = scrollTop + 160;
+
+                trackedSections.forEach(secId => {
+                    const el = document.getElementById(secId);
+                    if (el && el.offsetTop <= offsetTrigger) {
+                        currentSection = secId === 'tentang' ? 'beranda' : secId;
+                    }
+                });
+
+                pillLinks.forEach(link => {
+                    if (link.getAttribute('data-nav-section') === currentSection) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateOnScroll, { passive: true });
+            updateOnScroll();
+        }
+
+        // Toast Helper (Replaces alert())
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('translate-y-24', 'opacity-0');
+            box.classList.add('translate-y-0', 'opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+                box.classList.remove('translate-y-0', 'opacity-100');
+            }, 3800);
+        }
+
+        // Copy Contact Helper (iFrame Safe execCommand)
+        function copyContactText(type) {
+            const val = type === 'email' ? userProfile.email : userProfile.wa;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = val;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Disalin ke clipboard: ${val}`);
+            } catch (err) {
+                showToast(`Info kontak: ${val}`);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // =========================================================
+        // HERO TOPOLOGY LIVE CANVAS (60FPS INTERACTIVE TELEMETRY)
+        // =========================================================
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-ops-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width * window.devicePixelRatio;
+                canvas.height = rect.height * window.devicePixelRatio;
+                ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            let t = 0;
+            function draw() {
+                const w = canvas.width / window.devicePixelRatio;
+                const h = canvas.height / window.devicePixelRatio;
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle Grid
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < w; x += 26) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+                }
+                for (let y = 0; y < h; y += 26) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+                }
+
+                // Nodes representing Wings Group IT Architecture
+                const nodes = [
+                    { x: w * 0.18, y: h * 0.45, label: 'HO CORE / SAP', color: '#E11D48', r: 16 },
+                    { x: w * 0.50, y: h * 0.25, label: 'PLANT SWITCH', color: '#06B6D4', r: 13 },
+                    { x: w * 0.50, y: h * 0.68, label: 'AD / ENDPOINT', color: '#F59E0B', r: 13 },
+                    { x: w * 0.82, y: h * 0.45, label: 'WMS ZEBRA RF', color: '#10B981', r: 15 }
+                ];
+
+                const links = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]];
+
+                // Draw Links & Animated Data Packets
+                links.forEach(([i, j], idx) => {
+                    const a = nodes[i];
+                    const b = nodes[j];
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
+
+                    // Moving Packet
+                    const speed = 0.008 + idx * 0.0015;
+                    const p = ((t * speed) + idx * 0.23) % 1;
+                    const px = a.x + (b.x - a.x) * p;
+                    const py = a.y + (b.y - a.y) * p;
+
+                    ctx.fillStyle = idx % 2 === 0 ? '#E11D48' : '#06B6D4';
+                    ctx.beginPath();
+                    ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Draw Nodes
+                nodes.forEach((n, idx) => {
+                    const pulse = Math.sin(t * 0.06 + idx) * 4;
+                    ctx.fillStyle = n.color + '22';
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r + 6 + pulse, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0D1117';
+                    ctx.strokeStyle = n.color;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '600 9px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(n.label, n.x, n.y - n.r - 10);
+                });
+
+                t++;
+                if (t % 90 === 0) {
+                    const pingEl = document.getElementById('hero-ping');
+                    if (pingEl) pingEl.textContent = `Latency: ${(1.8 + Math.random() * 1.1).toFixed(1)}ms`;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // =========================================================
+        // CINEMATIC MOTION VIDEO RENDERER FOR EACH PROJECT (60FPS)
+        // =========================================================
+        function renderMotionScene(ctx, w, h, type, progress, tick) {
+            ctx.clearRect(0, 0, w, h);
+
+            // Dark Cinematic Backdrop
+            const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+            bgGrad.addColorStop(0, '#070A10');
+            bgGrad.addColorStop(1, '#111726');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle Telemetry Grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < w; x += 32) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let y = 0; y < h; y += 32) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+
+            // Top HUD Overlay
+            ctx.fillStyle = 'rgba(225, 29, 72, 0.9)';
+            ctx.beginPath();
+            ctx.arc(18, 18, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '600 10px "JetBrains Mono", monospace';
+            ctx.textAlign = 'left';
+            ctx.fillText(`MOTION SIMULATION // ${type.toUpperCase()}`, 28, 21);
+
+            if (type === 'warehouse_rf') {
+                // High-rack warehouse aisles + AP Roaming waves + moving RF Scanner unit
+                for (let i = 0; i < 4; i++) {
+                    const rx = w * 0.14 + i * (w * 0.22);
+                    ctx.fillStyle = 'rgba(30, 41, 59, 0.75)';
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+                    ctx.fillRect(rx, h * 0.25, w * 0.12, h * 0.52);
+                    ctx.strokeRect(rx, h * 0.25, w * 0.12, h * 0.52);
+                }
+
+                // Ceiling Industrial Access Points with expanding Wi-Fi waves
+                const aps = [w * 0.26, w * 0.52, w * 0.78];
+                const scannerX = w * 0.12 + ((Math.sin(tick * 0.02) + 1) / 2) * (w * 0.76);
+                const scannerY = h * 0.83;
+
+                let nearestAp = aps[0];
+                let minDist = Infinity;
+                aps.forEach((ax, idx) => {
+                    const dist = Math.abs(scannerX - ax);
+                    if (dist < minDist) { minDist = dist; nearestAp = ax; }
+
+                    const waveR = (tick * 0.9 + idx * 25) % 75;
+                    ctx.strokeStyle = `rgba(6, 182, 212, ${1 - waveR / 75})`;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.arc(ax, h * 0.18, waveR, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#06B6D4';
+                    ctx.beginPath();
+                    ctx.arc(ax, h * 0.18, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Active Fast-Roaming Laser Beam to Nearest AP
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.beginPath();
+                ctx.moveTo(scannerX, scannerY);
+                ctx.lineTo(nearestAp, h * 0.18);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Moving Zebra RF Handheld Unit
+                ctx.fillStyle = '#10B981';
+                ctx.beginPath();
+                ctx.roundRect(scannerX - 28, scannerY - 12, 56, 22, 6);
+                ctx.fill();
+                ctx.fillStyle = '#07090E';
+                ctx.font = '700 9px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('ZEBRA RF', scannerX, scannerY + 2);
+
+            } else if (type === 'sap_deployment') {
+                // Central AD / SAP Deployment Server pushing packets to grid of workstations
+                const cx = w * 0.22;
+                const cy = h * 0.52;
+
+                // Endpoints Grid on Right
+                const cols = 4, rows = 3;
+                let idx = 0;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const ex = w * 0.48 + c * (w * 0.125);
+                        const ey = h * 0.26 + r * (h * 0.24);
+                        const deployed = ((progress * 14) > idx);
+
+                        // Connection line
+                        ctx.strokeStyle = deployed ? 'rgba(16,185,129,0.35)' : 'rgba(255,255,255,0.08)';
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.moveTo(cx + 26, cy);
+                        ctx.lineTo(ex, ey);
+                        ctx.stroke();
+
+                        // Endpoint Monitor Box
+                        ctx.fillStyle = deployed ? 'rgba(16, 185, 129, 0.18)' : 'rgba(30, 41, 59, 0.8)';
+                        ctx.strokeStyle = deployed ? '#10B981' : '#475569';
+                        ctx.lineWidth = 1.6;
+                        ctx.beginPath();
+                        ctx.roundRect(ex - 16, ey - 12, 32, 24, 4);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = deployed ? '#10B981' : '#94A3B8';
+                        ctx.font = '700 8px "JetBrains Mono", monospace';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(deployed ? 'SAP✓' : 'WAIT', ex, ey + 3);
+                        idx++;
+                    }
+                }
+
+                // Master AD & GPO Server Node
+                ctx.fillStyle = '#E11D48';
+                ctx.beginPath();
+                ctx.roundRect(cx - 32, cy - 28, 64, 56, 10);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '700 10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('AD + GPO', cx, cy - 3);
+                ctx.fillText('IMAGING', cx, cy + 11);
+
+            } else if (type === 'plant_noc') {
+                // Real-time Server Room Sine Wave Telemetry + Rack Status Bars
+                ctx.strokeStyle = '#06B6D4';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                for (let x = 24; x < w * 0.58; x += 4) {
+                    const y = h * 0.45 + Math.sin((x * 0.04) + tick * 0.08) * 22 + Math.cos((x * 0.09) - tick * 0.05) * 9;
+                    if (x === 24) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Right side Server Racks & Temp / CCTV Metrics
+                for (let i = 0; i < 3; i++) {
+                    const rx = w * 0.64 + i * (w * 0.11);
+                    const ry = h * 0.24;
+                    const rh = h * 0.55;
+                    ctx.fillStyle = '#161B24';
+                    ctx.strokeStyle = '#334155';
+                    ctx.beginPath();
+                    ctx.roundRect(rx, ry, w * 0.085, rh, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Blinking Blade LEDs
+                    for (let b = 0; b < 5; b++) {
+                        const on = ((tick + i * 7 + b * 11) % 30) > 4;
+                        ctx.fillStyle = on ? '#10B981' : '#E11D48';
+                        ctx.fillRect(rx + 6, ry + 10 + b * 16, w * 0.085 - 12, 6);
+                    }
+                }
+
+                ctx.fillStyle = '#10B981';
+                ctx.font = '600 10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'left';
+                ctx.fillText('SNMP UPTIME: 99.92%  |  RACK TEMP: 21.4°C  |  120 IP-CCTV ONLINE', 24, h * 0.84);
+
+            } else if (type === 'sla_dashboard') {
+                // Animated SLA Bar Charts & Live Ticket Pipeline
+                const bars = [
+                    { label: 'P1 PLANT', val: 0.99, color: '#E11D48' },
+                    { label: 'P2 SAP', val: 0.97, color: '#06B6D4' },
+                    { label: 'P3 WMS', val: 0.99, color: '#10B981' },
+                    { label: 'ASSET QR', val: 0.95, color: '#F59E0B' }
+                ];
+
+                bars.forEach((b, i) => {
+                    const by = h * 0.26 + i * (h * 0.16);
+                    const maxW = w * 0.56;
+                    const animFactor = 0.85 + Math.sin(tick * 0.04 + i) * 0.05;
+                    const curW = maxW * b.val * animFactor;
+
+                    ctx.fillStyle = '#CBD5E1';
+                    ctx.font = '600 10px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(b.label, 24, by + 11);
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.07)';
+                    ctx.beginPath();
+                    ctx.roundRect(w * 0.24, by, maxW, 14, 7);
+                    ctx.fill();
+
+                    ctx.fillStyle = b.color;
+                    ctx.beginPath();
+                    ctx.roundRect(w * 0.24, by, curW, 14, 7);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText('99.8%', w * 0.83, by + 11);
+                });
+
+            } else {
+                // Dual-WAN Failover & Encrypted IPSec Tunnel
+                const leftX = w * 0.18, rightX = w * 0.82, midY = h * 0.52;
+
+                // Primary & Backup Curved Paths
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(leftX, midY);
+                ctx.quadraticCurveTo(w * 0.5, h * 0.2, rightX, midY);
+                ctx.stroke();
+
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.5)';
+                ctx.setLineDash([6, 4]);
+                ctx.beginPath();
+                ctx.moveTo(leftX, midY);
+                ctx.quadraticCurveTo(w * 0.5, h * 0.84, rightX, midY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Moving Encrypted Packet along Quadratic Curve
+                const p = (tick * 0.014) % 1;
+                const inv = 1 - p;
+                const px = inv * inv * leftX + 2 * inv * p * (w * 0.5) + p * p * rightX;
+                const py = inv * inv * midY + 2 * inv * p * (h * 0.2) + p * p * midY;
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.arc(px, py, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Endpoints
+                [ { x: leftX, name: 'DEPO SD-WAN', c: '#06B6D4' }, { x: rightX, name: 'WINGS HO CORE', c: '#E11D48' } ].forEach(node => {
+                    ctx.fillStyle = node.c;
+                    ctx.beginPath();
+                    ctx.roundRect(node.x - 36, midY - 18, 72, 36, 8);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '700 9px "JetBrains Mono", monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(node.name, node.x, midY + 3);
+                });
+            }
+        }
+
+        // Format seconds to MM:SS
+        function fmtTime(sec) {
+            const s = Math.floor(sec);
+            const m = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+
+        // =========================================================
+        // RENDER PROJECT CARDS WITH EMBEDDED MOTION VIDEO PLAYERS
+        // =========================================================
+        function renderProjectsGrid() {
+            const grid = document.getElementById('projects-grid');
+            const filtered = activeFilter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === activeFilter);
+
+            grid.innerHTML = filtered.map(proj => `
+                <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <!-- Motion Video Player Container -->
+                        <div class="relative aspect-video bg-carbon-950 border-b border-white/10 overflow-hidden"
+                             onmouseenter="setCardHover('${proj.id}', true)"
+                             onmouseleave="setCardHover('${proj.id}', false)">
+                            
+                            <!-- Real-Time 60FPS Motion Graphics Canvas -->
+                            <canvas id="canvas-${proj.id}" class="w-full h-full block ${proj.customVideoUrl ? 'hidden' : ''}"></canvas>
+                            
+                            <!-- Optional Custom Uploaded .MP4 / .WebM Video -->
+                            <video id="video-${proj.id}" src="${proj.customVideoUrl || ''}" 
+                                   class="w-full h-full object-cover ${proj.customVideoUrl ? '' : 'hidden'}" 
+                                   autoplay muted loop playsinline></video>
+
+                            <!-- Top Badge & Upload Local .MP4 Button -->
+                            <div class="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-auto">
+                                <span class="px-2.5 py-1 rounded-lg bg-carbon-900/85 backdrop-blur-md border border-white/15 text-[11px] font-mono text-rose-300 font-semibold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-wings-red animate-pulse"></span>
+                                    ${proj.badge}
+                                </span>
+                                <label title="Ganti dengan file video .MP4/.WebM lokal Anda" class="cursor-pointer px-2.5 py-1 rounded-lg bg-carbon-900/85 hover:bg-wings-red backdrop-blur-md border border-white/15 text-[11px] font-mono text-slate-200 hover:text-white transition flex items-center gap-1">
+                                    <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="handleLocalVideoUpload(event, '${proj.id}')">
+                                    <span>+ .MP4</span>
+                                </label>
+                            </div>
+
+                            <!-- Video Player Controls Bar -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent px-3.5 pt-6 pb-2.5">
+                                <!-- Scrubbable Timeline -->
+                                <div class="video-progress-track w-full h-1.5 bg-white/20 rounded-full cursor-pointer mb-2 relative"
+                                     onclick="seekCardVideo(event, '${proj.id}')">
+                                    <div id="prog-${proj.id}" class="h-full bg-wings-red rounded-full w-0"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-[11px] font-mono text-slate-300">
+                                    <div class="flex items-center gap-2.5">
+                                        <button onclick="toggleCardPlay('${proj.id}')" class="px-2 py-0.5 rounded bg-white/10 hover:bg-wings-red text-white transition" id="btn-play-${proj.id}">
+                                            Pause
+                                        </button>
+                                        <span id="time-${proj.id}">00:00 / ${fmtTime(proj.duration)}</span>
+                                    </div>
+                                    <button onclick="openProjectModal('${proj.id}')" class="text-ops-cyan hover:text-white flex items-center gap-1 font-semibold transition">
+                                        <span>Layar Lebar</span>
+                                        <span>⛶</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Text Content -->
+                        <div class="p-6 space-y-4">
+                            <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-rose-300 transition leading-snug">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                                ${proj.summary}
+                            </p>
+
+                            <!-- Structured Problem / Solution / Metrics -->
+                            <div class="space-y-2.5 pt-2 text-xs">
+                                <div class="p-3 rounded-xl bg-carbon-900/90 border border-white/5">
+                                    <span class="font-mono text-rose-400 font-semibold">Tantangan:</span>
+                                    <span class="text-slate-300 ml-1">${proj.problem}</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-carbon-900/90 border border-white/5">
+                                    <span class="font-mono text-ops-cyan font-semibold">Solusi Teknis:</span>
+                                    <span class="text-slate-300 ml-1">${proj.solution}</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-ops-emerald/10 border border-ops-emerald/25">
+                                    <span class="font-mono text-ops-emerald font-semibold">Dampak Terukur:</span>
+                                    <span class="text-slate-100 ml-1 font-medium">${proj.impact}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Tools & Detail Trigger -->
+                    <div class="px-6 pb-6 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${proj.tools.slice(0, 4).map(t => `<span class="px-2 py-0.5 rounded bg-carbon-800 border border-white/10 text-[11px] font-mono text-slate-300">${t}</span>`).join('')}
+                        </div>
+                        <button onclick="openProjectModal('${proj.id}')" class="text-xs font-semibold text-wings-red hover:text-rose-300 flex items-center gap-1 shrink-0">
+                            <span>Detail & Motion</span> →
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            // Initialize player state & canvas dimensions for rendered cards
+            filtered.forEach(proj => {
+                if (!playerStates[proj.id]) {
+                    playerStates[proj.id] = { playing: true, elapsed: Math.random() * 8, tick: Math.floor(Math.random() * 200) };
+                }
+                const c = document.getElementById(`canvas-${proj.id}`);
+                if (c) {
+                    const rect = c.parentElement.getBoundingClientRect();
+                    c.width = (rect.width || 520) * window.devicePixelRatio;
+                    c.height = (rect.height || 292) * window.devicePixelRatio;
+                }
+            });
+
+            lucide.createIcons();
+        }
+
+        // Filter Handler
+        function filterProjects(cat) {
+            activeFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === cat) {
+                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-wings-red text-white shadow-lg shadow-wings-red/25 transition";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-carbon-800 text-slate-300 hover:text-white border border-white/10 transition";
+                }
+            });
+            renderProjectsGrid();
+        }
+
+        function toggleCardPlay(projId) {
+            const proj = projectsData.find(p => p.id === projId);
+            const st = playerStates[projId];
+            if (!st) return;
+            st.playing = !st.playing;
+
+            const vid = document.getElementById(`video-${projId}`);
+            if (proj && proj.customVideoUrl && vid) {
+                st.playing ? vid.play() : vid.pause();
+            }
+
+            const btn = document.getElementById(`btn-play-${projId}`);
+            if (btn) btn.textContent = st.playing ? 'Pause' : 'Play';
+        }
+
+        function setCardHover(projId, hovered) {
+            const st = playerStates[projId];
+            if (st) st.hovered = hovered;
+        }
+
+        function seekCardVideo(e, projId) {
+            const proj = projectsData.find(p => p.id === projId);
+            const st = playerStates[projId];
+            if (!proj || !st) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            st.elapsed = ratio * proj.duration;
+
+            const vid = document.getElementById(`video-${projId}`);
+            if (proj.customVideoUrl && vid && vid.duration) {
+                vid.currentTime = ratio * vid.duration;
+            }
+        }
+
+        // Upload Local .MP4 / .WebM Video directly onto any Project Card
+        function handleLocalVideoUpload(event, projId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const blobUrl = URL.createObjectURL(file);
+            const proj = projectsData.find(p => p.id === projId);
+            if (proj) {
+                proj.customVideoUrl = blobUrl;
+                renderProjectsGrid();
+                showToast(`Motion Video "${file.name}" berhasil diterapkan ke proyek!`);
+            }
+        }
+
+        // Master 60FPS Animation Loop for all visible project motion players & modal player
+        let lastFrameTime = performance.now();
+        function masterMotionLoop(now) {
+            const dt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+
+            projectsData.forEach(proj => {
+                const st = playerStates[proj.id];
+                if (!st) return;
+
+                if (st.playing) {
+                    const speedBoost = st.hovered ? 1.35 : 1.0;
+                    st.elapsed = (st.elapsed + dt * speedBoost) % proj.duration;
+                    st.tick += speedBoost;
+                }
+
+                const progress = st.elapsed / proj.duration;
+
+                // Update Canvas if no custom video
+                if (!proj.customVideoUrl) {
+                    const canvas = document.getElementById(`canvas-${proj.id}`);
+                    if (canvas) {
+                        const ctx = canvas.getContext('2d');
+                        const w = canvas.width / window.devicePixelRatio;
+                        const h = canvas.height / window.devicePixelRatio;
+                        ctx.save();
+                        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+                        renderMotionScene(ctx, w, h, proj.motionType, progress, st.tick);
+                        ctx.restore();
+                    }
+                } else {
+                    const vid = document.getElementById(`video-${proj.id}`);
+                    if (vid && vid.duration) {
+                        const vProg = (vid.currentTime / vid.duration) * 100;
+                        const progEl = document.getElementById(`prog-${proj.id}`);
+                        const timeEl = document.getElementById(`time-${proj.id}`);
+                        if (progEl) progEl.style.width = `${vProg}%`;
+                        if (timeEl) timeEl.textContent = `${fmtTime(vid.currentTime)} / ${fmtTime(vid.duration)}`;
+                    }
+                }
+
+                if (!proj.customVideoUrl) {
+                    const progEl = document.getElementById(`prog-${proj.id}`);
+                    const timeEl = document.getElementById(`time-${proj.id}`);
+                    if (progEl) progEl.style.width = `${(progress * 100).toFixed(1)}%`;
+                    if (timeEl) timeEl.textContent = `${fmtTime(st.elapsed)} / ${fmtTime(proj.duration)}`;
+                }
+            });
+
+            // Modal Widescreen Motion Player Update
+            if (activeModalProjId) {
+                const mProj = projectsData.find(p => p.id === activeModalProjId);
+                if (mProj) {
+                    if (modalPlaying) {
+                        modalProgress = (modalProgress + dt / mProj.duration) % 1;
+                    }
+                    const mCanvas = document.getElementById('modal-motion-canvas');
+                    const mVideo = document.getElementById('modal-custom-video');
+                    const mBar = document.getElementById('modal-progress-bar');
+                    const mTime = document.getElementById('modal-time-code');
+
+                    if (!mProj.customVideoUrl && mCanvas) {
+                        const ctx = mCanvas.getContext('2d');
+                        const w = mCanvas.width / window.devicePixelRatio;
+                        const h = mCanvas.height / window.devicePixelRatio;
+                        ctx.save();
+                        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+                        renderMotionScene(ctx, w, h, mProj.motionType, modalProgress, now * 0.06);
+                        ctx.restore();
+                        if (mBar) mBar.style.width = `${(modalProgress * 100).toFixed(1)}%`;
+                        if (mTime) mTime.textContent = `${fmtTime(modalProgress * mProj.duration)} / ${fmtTime(mProj.duration)} • 60FPS`;
+                    } else if (mProj.customVideoUrl && mVideo && mVideo.duration) {
+                        const vp = mVideo.currentTime / mVideo.duration;
+                        if (mBar) mBar.style.width = `${(vp * 100).toFixed(1)}%`;
+                        if (mTime) mTime.textContent = `${fmtTime(mVideo.currentTime)} / ${fmtTime(mVideo.duration)} • CUSTOM MP4`;
+                    }
+                }
+            }
+
+            requestAnimationFrame(masterMotionLoop);
+        }
+
+        // =========================================================
+        // PROJECT FULLSCREEN MODAL LOGIC
+        // =========================================================
+        function openProjectModal(projId) {
+            const proj = projectsData.find(p => p.id === projId);
+            if (!proj) return;
+            activeModalProjId = projId;
+            modalPlaying = true;
+            modalProgress = 0;
+
+            document.getElementById('modal-proj-badge').textContent = proj.badge;
+            document.getElementById('modal-proj-title').textContent = proj.title;
+            document.getElementById('modal-proj-summary').textContent = proj.summary;
+            document.getElementById('modal-proj-problem').textContent = proj.problem;
+            document.getElementById('modal-proj-solution').textContent = proj.solution;
+            document.getElementById('modal-proj-impact').textContent = proj.impact;
+            document.getElementById('modal-play-label').textContent = 'Pause';
+
+            document.getElementById('modal-proj-tools').innerHTML = proj.tools.map(t =>
+                `<span class="px-3 py-1 rounded-lg bg-carbon-800 border border-white/10 text-xs font-mono text-slate-200">${t}</span>`
+            ).join('');
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const mCanvas = document.getElementById('modal-motion-canvas');
+            const mVideo = document.getElementById('modal-custom-video');
+
+            if (proj.customVideoUrl) {
+                mCanvas.classList.add('hidden');
+                mVideo.classList.remove('hidden');
+                mVideo.src = proj.customVideoUrl;
+                mVideo.play();
+            } else {
+                mVideo.classList.add('hidden');
+                mVideo.pause();
+                mCanvas.classList.remove('hidden');
+                const rect = mCanvas.parentElement.getBoundingClientRect();
+                mCanvas.width = (rect.width || 800) * window.devicePixelRatio;
+                mCanvas.height = (rect.height || 450) * window.devicePixelRatio;
+            }
+        }
+
+        function closeProjectModal() {
+            activeModalProjId = null;
+            const mVideo = document.getElementById('modal-custom-video');
+            if (mVideo) mVideo.pause();
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleModalPlay() {
+            modalPlaying = !modalPlaying;
+            document.getElementById('modal-play-label').textContent = modalPlaying ? 'Pause' : 'Play';
+            const proj = projectsData.find(p => p.id === activeModalProjId);
+            const mVideo = document.getElementById('modal-custom-video');
+            if (proj && proj.customVideoUrl && mVideo) {
+                modalPlaying ? mVideo.play() : mVideo.pause();
+            }
+        }
+
+        function seekModalVideo(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            modalProgress = ratio;
+            const proj = projectsData.find(p => p.id === activeModalProjId);
+            const mVideo = document.getElementById('modal-custom-video');
+            if (proj && proj.customVideoUrl && mVideo && mVideo.duration) {
+                mVideo.currentTime = ratio * mVideo.duration;
+            }
+        }
+
+        function uploadVideoForActiveModal(event) {
+            if (!activeModalProjId) return;
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            const proj = projectsData.find(p => p.id === activeModalProjId);
+            if (proj) {
+                proj.customVideoUrl = url;
+                openProjectModal(activeModalProjId);
+                renderProjectsGrid();
+                showToast(`Video "${file.name}" dimuat ke layar lebar!`);
+            }
+        }
+
+        // =========================================================
+        // EDIT PROFILE & CUSTOM VIDEO MODAL LOGIC
+        // =========================================================
+        function openEditProfileModal() {
+            document.getElementById('edit-name').value = userProfile.name;
+            document.getElementById('edit-initials').value = userProfile.initials;
+            document.getElementById('edit-email').value = userProfile.email;
+            document.getElementById('edit-wa').value = userProfile.wa;
+            document.getElementById('edit-linkedin').value = userProfile.linkedin;
+            document.getElementById('edit-location').value = userProfile.location;
+
+            const container = document.getElementById('custom-video-inputs');
+            container.innerHTML = projectsData.map((p, idx) => `
+                <div class="p-3 rounded-xl bg-carbon-950 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-white truncate pr-2">${idx + 1}. ${p.title}</span>
+                        ${p.customVideoUrl ? `<button type="button" onclick="clearProjectCustomVideo('${p.id}')" class="text-[11px] font-mono text-rose-400 hover:underline shrink-0">Pakai Motion 60fps</button>` : ''}
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="vid-url-${p.id}" value="${p.customVideoUrl.startsWith('blob:') ? '' : p.customVideoUrl}"
+                               placeholder="Tempel URL video https://... (.mp4 / .webm)"
+                               class="flex-1 px-3 py-2 rounded-lg bg-carbon-900 border border-white/10 text-xs text-slate-200 focus:border-wings-red focus:outline-none">
+                        <label class="cursor-pointer px-3 py-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs font-mono text-ops-cyan text-center shrink-0">
+                            <input type="file" accept="video/mp4,video/webm" class="hidden" onchange="handleLocalVideoUpload(event, '${p.id}'); openEditProfileModal();">
+                            Pilih File .MP4
+                        </label>
+                    </div>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('edit-profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEditProfileModal() {
+            const modal = document.getElementById('edit-profile-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearProjectCustomVideo(projId) {
+            const proj = projectsData.find(p => p.id === projId);
+            if (proj) proj.customVideoUrl = "";
+            renderProjectsGrid();
+            openEditProfileModal();
+            showToast("Dikembalikan ke simulasi Motion Graphics 60fps bawaan.");
+        }
+
+        function saveProfileChanges(e) {
+            e.preventDefault();
+            userProfile = {
+                name: document.getElementById('edit-name').value.trim(),
+                initials: document.getElementById('edit-initials').value.trim().toUpperCase(),
+                email: document.getElementById('edit-email').value.trim(),
+                wa: document.getElementById('edit-wa').value.trim(),
+                linkedin: document.getElementById('edit-linkedin').value.trim(),
+                location: document.getElementById('edit-location').value.trim()
+            };
+            localStorage.setItem('wings_it_profile', JSON.stringify(userProfile));
+
+            // Save any typed external MP4 URLs
+            projectsData.forEach(p => {
+                const input = document.getElementById(`vid-url-${p.id}`);
+                if (input && input.value.trim() !== '') {
+                    p.customVideoUrl = input.value.trim();
+                }
+            });
+
+            applyProfileToUI();
+            renderProjectsGrid();
+            closeEditProfileModal();
+            showToast("Profil & pengaturan Motion Video berhasil diperbarui!");
+        }
+
+        function resetDefaultProfile() {
+            userProfile = { ...defaultProfile };
+            localStorage.removeItem('wings_it_profile');
+            projectsData.forEach(p => p.customVideoUrl = "");
+            applyProfileToUI();
+            renderProjectsGrid();
+            closeEditProfileModal();
+            showToast("Profil dikembalikan ke pengaturan awal.");
+        }
+
+        // Contact Form Handler
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const sender = document.getElementById('sender-name').value.trim();
+            const topic = document.getElementById('sender-topic').value;
+            e.target.reset();
+            showToast(`Terima kasih ${sender}! Pesan "${topic}" telah tercatat di sistem.`);
+        }
+
+        // Downloadable Plain-Text / Printable CV Summary
+        function downloadResumeSummary() {
+            const content = `CURRICULUM VITAE — IT TECHNICAL SUPPORT ENGINEER
+====================================================================
+Nama       : ${userProfile.name}
+Peran Saat : IT Technical Support Engineer — Wings Group Indonesia
+Email      : ${userProfile.email}
+WhatsApp   : ${userProfile.wa}
+LinkedIn   : ${userProfile.linkedin}
+Lokasi     : ${userProfile.location}
+
+RINGKASAN PROFESIONAL
+IT Technical Support Engineer berpengalaman di industri manufaktur & distribusi FMCG berskala nasional (Wings Group Indonesia). Ahli dalam menjaga uptime jaringan pabrik & gudang (Cisco/MikroTik/VLAN/Fast-Roaming Wi-Fi), manajemen ratusan endpoint Active Directory, dukungan ERP SAP GUI Client, perangkat industri Zebra RF Scanner/Barcode Printer, dan pencapaian SLA 99.8%.
+
+PROYEK UNGGULAN
+1. Modernisasi Wi-Fi Roaming Gudang Distribusi & Optimasi RF Scanner WMS
+2. Deployment & Standardisasi 500+ Endpoint, Active Directory & SAP GUI Client
+3. Sistem Monitoring Server Room, VLAN Pabrik & IP CCTV Reliability (99.92% Uptime)
+4. Transformasi IT Helpdesk Ticketing, QR Asset Tagging & SLA 99.8%
+5. High-Availability Dual-WAN & IPSec VPN Depo Distribusi ke Head Office
+====================================================================`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `CV_${userProfile.name.replace(/\s+/g, '_')}_IT_Support_WingsGroup.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Ringkasan CV berhasil diunduh!");
+        }
+
+        // Start Everything on Window Load
+        window.onload = function () {
+            initMatrixRainBackground();
+            initClock();
+            initHeaderScrollSpy();
+            applyProfileToUI();
+            renderProjectsGrid();
+            initHeroCanvas();
+            lucide.createIcons();
+            requestAnimationFrame(masterMotionLoop);
+        };
+    </script>
+</body>
+</html>
